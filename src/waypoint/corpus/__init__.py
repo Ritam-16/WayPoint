@@ -1,0 +1,1 @@
+"""Corpus: tool schemas, queries, and data models."""
