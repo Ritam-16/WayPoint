@@ -4,10 +4,7 @@ An intelligent tool discovery and routing gateway for AI agents using MCP.
 
 ## Status
 
-Step 1 of 12 complete: environment, interfaces, smoke tests.
+Step 2 of 12 complete: benchmark specification frozen.
 
-## Quickstart
-
-```bash
-uv sync --extra retrieval --extra eval --extra dev
-uv run pytest -v
+See [`docs/BENCHMARK.md`](docs/BENCHMARK.md) for the frozen methodological
+decisions.
