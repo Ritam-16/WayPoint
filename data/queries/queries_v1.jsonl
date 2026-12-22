@@ -1,0 +1,300 @@
+{"query_id":"q_001","text":"Fetch page using web for me.","acceptable_tool_ids":["web.fetch_page"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_002","text":"Search for files using drive for me.","acceptable_tool_ids":["drive.search_files"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_003","text":"Search for movies using imdb for me.","acceptable_tool_ids":["imdb.search_movies"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_004","text":"What's the best way to get responses using surveymonkey?","acceptable_tool_ids":["surveymonkey.get_responses"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_005","text":"Post message using mattermost for me.","acceptable_tool_ids":["mattermost.post_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_006","text":"How do I read file using filesystem?","acceptable_tool_ids":["filesystem.read_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_007","text":"Can you list commits using github?","acceptable_tool_ids":["github.list_commits"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_008","text":"Please query using snowflake.","acceptable_tool_ids":["snowflake.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_009","text":"Get document using firestore for me.","acceptable_tool_ids":["firestore.get_document"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_010","text":"I need to search for posts using reddit.","acceptable_tool_ids":["reddit.search_posts"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_011","text":"I need to create draft using gmail.","acceptable_tool_ids":["gmail.create_draft"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_012","text":"How do I query using clickhouse?","acceptable_tool_ids":["clickhouse.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_013","text":"Get responses using typeform for me.","acceptable_tool_ids":["typeform.get_responses"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_014","text":"Can you search for using bing?","acceptable_tool_ids":["bing.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_015","text":"Please search for works using crossref.","acceptable_tool_ids":["crossref.search_works"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_016","text":"I need to create folder using drive.","acceptable_tool_ids":["drive.create_folder"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_017","text":"Please append row using google sheets.","acceptable_tool_ids":["google_sheets.append_row"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_018","text":"Please get thread using gmail.","acceptable_tool_ids":["gmail.get_thread"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_019","text":"I need to update page using notion.","acceptable_tool_ids":["notion.update_page"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_020","text":"Get file contents using github for me.","acceptable_tool_ids":["github.get_file_contents"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_021","text":"What's the best way to get metric using analytics?","acceptable_tool_ids":["analytics.get_metric"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_022","text":"Please create card using trello.","acceptable_tool_ids":["trello.create_card"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_023","text":"Please create issue using github.","acceptable_tool_ids":["github.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_024","text":"What's the best way to send using email smtp?","acceptable_tool_ids":["email_smtp.send"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_025","text":"What's the best way to create issue using sentry?","acceptable_tool_ids":["sentry.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_026","text":"What's the best way to create issue using jira?","acceptable_tool_ids":["jira.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_027","text":"How do I create page using confluence?","acceptable_tool_ids":["confluence.create_page"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_028","text":"Can you trigger pipeline using circleci?","acceptable_tool_ids":["circleci.trigger_pipeline"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_029","text":"What's the best way to publish using kafka?","acceptable_tool_ids":["kafka.publish"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_030","text":"Please search for using pubmed.","acceptable_tool_ids":["pubmed.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_031","text":"Can you create transfer using wise?","acceptable_tool_ids":["wise.create_transfer"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_032","text":"Can you send message using whatsapp?","acceptable_tool_ids":["whatsapp.send_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_033","text":"Can you share file using drive?","acceptable_tool_ids":["drive.share_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_034","text":"Can you upload file using box?","acceptable_tool_ids":["box.upload_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_035","text":"How do I upload blob using gcs?","acceptable_tool_ids":["gcs.upload_blob"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_036","text":"Can you query using sqlite?","acceptable_tool_ids":["sqlite.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_037","text":"What's the best way to trigger workflow using n8n?","acceptable_tool_ids":["n8n.trigger_workflow"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_038","text":"Can you trigger job using jenkins?","acceptable_tool_ids":["jenkins.trigger_job"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_039","text":"How do I send sms using twilio?","acceptable_tool_ids":["twilio.send_sms"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_040","text":"Search for pages using notion for me.","acceptable_tool_ids":["notion.search_pages"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_041","text":"How do I query using redshift?","acceptable_tool_ids":["redshift.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_042","text":"Find free slots using calendar for me.","acceptable_tool_ids":["calendar.find_free_slots"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_043","text":"Can you create invoice using quickbooks?","acceptable_tool_ids":["quickbooks.create_invoice"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_044","text":"Search for tracks using spotify for me.","acceptable_tool_ids":["spotify.search_tracks"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_045","text":"How do I search for web using web?","acceptable_tool_ids":["web.search_web"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_046","text":"I need to create work item using azure devops.","acceptable_tool_ids":["azure_devops.create_work_item"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_047","text":"Please search for projects using gitlab.","acceptable_tool_ids":["gitlab.search_projects"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_048","text":"How do I get pipeline status using gitlab?","acceptable_tool_ids":["gitlab.get_pipeline_status"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_049","text":"How do I get item using dynamodb?","acceptable_tool_ids":["dynamodb.get_item"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_050","text":"How do I create event using datadog?","acceptable_tool_ids":["datadog.create_event"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_051","text":"Please describe table using postgres.","acceptable_tool_ids":["postgres.describe_table"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_052","text":"Upload file using onedrive for me.","acceptable_tool_ids":["onedrive.upload_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_053","text":"Please cite paper using research.","acceptable_tool_ids":["research.cite_paper"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_054","text":"How do I search for repositories using github?","acceptable_tool_ids":["github.search_repositories"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_055","text":"I need to search for using hackernews.","acceptable_tool_ids":["hackernews.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_056","text":"Please run report using analytics.","acceptable_tool_ids":["analytics.run_report"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_057","text":"How do I search for books using openlibrary?","acceptable_tool_ids":["openlibrary.search_books"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_058","text":"How do I upload image using cloudinary?","acceptable_tool_ids":["cloudinary.upload_image"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_059","text":"Query using mysql for me.","acceptable_tool_ids":["mysql.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_060","text":"Please list channels using slack.","acceptable_tool_ids":["slack.list_channels"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_061","text":"Can you send email using gmail?","acceptable_tool_ids":["gmail.send_email"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_062","text":"Create event using meetup for me.","acceptable_tool_ids":["meetup.create_event"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_063","text":"What's the best way to extract text using pdf?","acceptable_tool_ids":["pdf.extract_text"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_064","text":"I need to create ticket using zendesk.","acceptable_tool_ids":["zendesk.create_ticket"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_065","text":"I need to create event using luma.","acceptable_tool_ids":["luma.create_event"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_066","text":"Please write cell using excel.","acceptable_tool_ids":["excel.write_cell"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_067","text":"I need to send signature request using hellosign.","acceptable_tool_ids":["hellosign.send_signature_request"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_068","text":"Can you list events using calendar?","acceptable_tool_ids":["calendar.list_events"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_069","text":"How do I find using mongodb?","acceptable_tool_ids":["mongodb.find"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_070","text":"How do I get responses using google forms?","acceptable_tool_ids":["google_forms.get_responses"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_071","text":"Can you dispatch workflow using github actions?","acceptable_tool_ids":["github_actions.dispatch_workflow"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_072","text":"Can you add comment using github?","acceptable_tool_ids":["github.add_comment"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_073","text":"Can you upload blob using azure blob?","acceptable_tool_ids":["azure_blob.upload_blob"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_074","text":"Can you send message using telegram?","acceptable_tool_ids":["telegram.send_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_075","text":"I need to send message using intercom.","acceptable_tool_ids":["intercom.send_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_076","text":"How do I list merge requests using gitlab?","acceptable_tool_ids":["gitlab.list_merge_requests"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_077","text":"Get everything using newsapi for me.","acceptable_tool_ids":["newsapi.get_everything"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_078","text":"How do I list tables using postgres?","acceptable_tool_ids":["postgres.list_tables"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_079","text":"What's the best way to create task using asana?","acceptable_tool_ids":["asana.create_task"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_080","text":"I need to send email using outlook.","acceptable_tool_ids":["outlook.send_email"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_081","text":"What's the best way to get paper details using research?","acceptable_tool_ids":["research.get_paper_details"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_082","text":"I need to search for tweets using twitter.","acceptable_tool_ids":["twitter.search_tweets"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_083","text":"Can you create record using airtable?","acceptable_tool_ids":["airtable.create_record"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_084","text":"What's the best way to create branch using github?","acceptable_tool_ids":["github.create_branch"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_085","text":"Trigger zap using zapier for me.","acceptable_tool_ids":["zapier.trigger_zap"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_086","text":"Please create issue using bitbucket.","acceptable_tool_ids":["bitbucket.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_087","text":"How do I post message using teams?","acceptable_tool_ids":["teams.post_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_088","text":"Get using redis for me.","acceptable_tool_ids":["redis.get"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_089","text":"Please write file using filesystem.","acceptable_tool_ids":["filesystem.write_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_090","text":"I need to create issue using gitlab.","acceptable_tool_ids":["gitlab.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_091","text":"Create invite using calendly for me.","acceptable_tool_ids":["calendly.create_invite"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_092","text":"What's the best way to create row using coda?","acceptable_tool_ids":["coda.create_row"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_093","text":"Please query using postgres.","acceptable_tool_ids":["postgres.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_094","text":"How do I search for using wikipedia?","acceptable_tool_ids":["wikipedia.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_095","text":"Please create order using shopify.","acceptable_tool_ids":["shopify.create_order"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_096","text":"I need to list directory using filesystem.","acceptable_tool_ids":["filesystem.list_directory"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_097","text":"What's the best way to search for papers using research?","acceptable_tool_ids":["research.search_papers"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_098","text":"How do I trigger scenario using make?","acceptable_tool_ids":["make.trigger_scenario"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_099","text":"What's the best way to create meeting using zoom?","acceptable_tool_ids":["zoom.create_meeting"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_100","text":"I need to upload file using dropbox.","acceptable_tool_ids":["dropbox.upload_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_101","text":"Please search for questions using stackoverflow.","acceptable_tool_ids":["stackoverflow.search_questions"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_102","text":"I need to create link using meet.","acceptable_tool_ids":["meet.create_link"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_103","text":"Search for news using web for me.","acceptable_tool_ids":["web.search_news"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_104","text":"I need to create deal using pipedrive.","acceptable_tool_ids":["pipedrive.create_deal"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_105","text":"Upload file using drive for me.","acceptable_tool_ids":["drive.upload_file"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_106","text":"Please create issue using linear.","acceptable_tool_ids":["linear.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_107","text":"Please create page using notion.","acceptable_tool_ids":["notion.create_page"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_108","text":"Please search for index using algolia.","acceptable_tool_ids":["algolia.search_index"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_109","text":"I need to create contact using salesforce.","acceptable_tool_ids":["salesforce.create_contact"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_110","text":"What's the best way to create payment using paypal?","acceptable_tool_ids":["paypal.create_payment"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_111","text":"Create repository using codecommit for me.","acceptable_tool_ids":["codecommit.create_repository"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_112","text":"Please create invoice using xero.","acceptable_tool_ids":["xero.create_invoice"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_113","text":"List reports using analytics for me.","acceptable_tool_ids":["analytics.list_reports"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_114","text":"Search for issues using github for me.","acceptable_tool_ids":["github.search_issues"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_115","text":"Can you send envelope using docusign?","acceptable_tool_ids":["docusign.send_envelope"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_116","text":"What's the best way to search for videos using youtube?","acceptable_tool_ids":["youtube.search_videos"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_117","text":"Share video using loom for me.","acceptable_tool_ids":["loom.share_video"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_118","text":"Trigger build using travis for me.","acceptable_tool_ids":["travis.trigger_build"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_119","text":"Please trigger dag using airflow.","acceptable_tool_ids":["airflow.trigger_dag"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_120","text":"Can you create issue using gitea?","acceptable_tool_ids":["gitea.create_issue"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_121","text":"I need to send message using discord.","acceptable_tool_ids":["discord.send_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_122","text":"What's the best way to list pull requests using github?","acceptable_tool_ids":["github.list_pull_requests"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_123","text":"How do I search for using duckduckgo?","acceptable_tool_ids":["duckduckgo.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_124","text":"How do I search for using producthunt?","acceptable_tool_ids":["producthunt.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_125","text":"I need to search for messages using slack.","acceptable_tool_ids":["slack.search_messages"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_126","text":"Can you search for documents using elasticsearch?","acceptable_tool_ids":["elasticsearch.search_documents"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_127","text":"I need to extract text using ocr.","acceptable_tool_ids":["ocr.extract_text"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_128","text":"Search for papers using semantic scholar for me.","acceptable_tool_ids":["semantic_scholar.search_papers"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_129","text":"What's the best way to search for using arxiv?","acceptable_tool_ids":["arxiv.search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_130","text":"Please web search using brave.","acceptable_tool_ids":["brave.web_search"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_131","text":"I need to create channel using slack.","acceptable_tool_ids":["slack.create_channel"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_132","text":"Can you extract links using web?","acceptable_tool_ids":["web.extract_links"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_133","text":"What's the best way to send message using slack?","acceptable_tool_ids":["slack.send_message"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_134","text":"I need to create contact using hubspot.","acceptable_tool_ids":["hubspot.create_contact"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_135","text":"I need to run cypher using neo4j.","acceptable_tool_ids":["neo4j.run_cypher"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_136","text":"How do I search for emails using gmail?","acceptable_tool_ids":["gmail.search_emails"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_137","text":"Create event using eventbrite for me.","acceptable_tool_ids":["eventbrite.create_event"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_138","text":"How do I query using databricks?","acceptable_tool_ids":["databricks.query"],"query_class":"easy","paraphrase_group":null}
+{"query_id":"q_139","text":"I want to search for files using drive, not just search for it.","acceptable_tool_ids":["drive.search_files"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_140","text":"Please send email using outlook (not a search).","acceptable_tool_ids":["outlook.send_email"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_141","text":"I need to describe table using postgres. Don't just search for it.","acceptable_tool_ids":["postgres.describe_table"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_142","text":"Cite paper using research using the real API, not a mock.","acceptable_tool_ids":["research.cite_paper"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_143","text":"Query using databricks using the real API, not a mock.","acceptable_tool_ids":["databricks.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_144","text":"Query using redshift using the real API, not a mock.","acceptable_tool_ids":["redshift.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_145","text":"List pull requests using github using the real API, not a mock.","acceptable_tool_ids":["github.list_pull_requests"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_146","text":"List merge requests using gitlab — make sure it actually creates, not just lists.","acceptable_tool_ids":["gitlab.list_merge_requests"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_147","text":"I need to create event using luma. Don't just search for it.","acceptable_tool_ids":["luma.create_event"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_148","text":"Please search for emails using gmail (not a search).","acceptable_tool_ids":["gmail.search_emails"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_149","text":"Create page using notion using the real API, not a mock.","acceptable_tool_ids":["notion.create_page"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_150","text":"Upload blob using azure blob using the real API, not a mock.","acceptable_tool_ids":["azure_blob.upload_blob"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_151","text":"Please get responses using surveymonkey (not a search).","acceptable_tool_ids":["surveymonkey.get_responses"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_152","text":"Search for using producthunt using the real API, not a mock.","acceptable_tool_ids":["producthunt.search"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_153","text":"Create draft using gmail — make sure it actually creates, not just lists.","acceptable_tool_ids":["gmail.create_draft"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_154","text":"Create channel using slack using the real API, not a mock.","acceptable_tool_ids":["slack.create_channel"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_155","text":"I need to list reports using analytics. Don't just search for it.","acceptable_tool_ids":["analytics.list_reports"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_156","text":"Create event using datadog using the real API, not a mock.","acceptable_tool_ids":["datadog.create_event"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_157","text":"Read file using filesystem — make sure it actually creates, not just lists.","acceptable_tool_ids":["filesystem.read_file"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_158","text":"Please search for web using web (not a search).","acceptable_tool_ids":["web.search_web"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_159","text":"Send message using intercom — make sure it actually creates, not just lists.","acceptable_tool_ids":["intercom.send_message"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_160","text":"Please search for news using web (not a search).","acceptable_tool_ids":["web.search_news"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_161","text":"I want to create invoice using quickbooks, not just search for it.","acceptable_tool_ids":["quickbooks.create_invoice"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_162","text":"Please find free slots using calendar (not a search).","acceptable_tool_ids":["calendar.find_free_slots"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_163","text":"Please extract text using pdf (not a search).","acceptable_tool_ids":["pdf.extract_text"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_164","text":"I need to get thread using gmail. Don't just search for it.","acceptable_tool_ids":["gmail.get_thread"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_165","text":"I want to send message using whatsapp, not just search for it.","acceptable_tool_ids":["whatsapp.send_message"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_166","text":"Get metric using analytics — make sure it actually creates, not just lists.","acceptable_tool_ids":["analytics.get_metric"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_167","text":"Please extract links using web (not a search).","acceptable_tool_ids":["web.extract_links"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_168","text":"I want to extract text using ocr, not just search for it.","acceptable_tool_ids":["ocr.extract_text"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_169","text":"Send email using gmail — make sure it actually creates, not just lists.","acceptable_tool_ids":["gmail.send_email"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_170","text":"I need to create page using confluence. Don't just search for it.","acceptable_tool_ids":["confluence.create_page"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_171","text":"I want to search for issues using github, not just search for it.","acceptable_tool_ids":["github.search_issues"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_172","text":"Create event using meetup — make sure it actually creates, not just lists.","acceptable_tool_ids":["meetup.create_event"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_173","text":"I need to create invoice using xero. Don't just search for it.","acceptable_tool_ids":["xero.create_invoice"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_174","text":"Query using postgres — make sure it actually creates, not just lists.","acceptable_tool_ids":["postgres.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_175","text":"I need to create issue using jira. Don't just search for it.","acceptable_tool_ids":["jira.create_issue"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_176","text":"Create issue using sentry — make sure it actually creates, not just lists.","acceptable_tool_ids":["sentry.create_issue"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_177","text":"Please get responses using typeform (not a search).","acceptable_tool_ids":["typeform.get_responses"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_178","text":"Create issue using gitea — make sure it actually creates, not just lists.","acceptable_tool_ids":["gitea.create_issue"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_179","text":"I want to send message using telegram, not just search for it.","acceptable_tool_ids":["telegram.send_message"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_180","text":"Please search for pages using notion (not a search).","acceptable_tool_ids":["notion.search_pages"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_181","text":"Please create task using asana (not a search).","acceptable_tool_ids":["asana.create_task"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_182","text":"List labels using gmail — make sure it actually creates, not just lists.","acceptable_tool_ids":["gmail.list_labels"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_183","text":"Create folder using drive — make sure it actually creates, not just lists.","acceptable_tool_ids":["drive.create_folder"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_184","text":"Query using mysql — make sure it actually creates, not just lists.","acceptable_tool_ids":["mysql.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_185","text":"Please search for projects using gitlab (not a search).","acceptable_tool_ids":["gitlab.search_projects"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_186","text":"Create event using calendar using the real API, not a mock.","acceptable_tool_ids":["calendar.create_event"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_187","text":"Please search for papers using semantic scholar (not a search).","acceptable_tool_ids":["semantic_scholar.search_papers"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_188","text":"I need to run report using analytics. Don't just search for it.","acceptable_tool_ids":["analytics.run_report"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_189","text":"Please create event using eventbrite (not a search).","acceptable_tool_ids":["eventbrite.create_event"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_190","text":"Create issue using linear — make sure it actually creates, not just lists.","acceptable_tool_ids":["linear.create_issue"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_191","text":"I need to list events using calendar. Don't just search for it.","acceptable_tool_ids":["calendar.list_events"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_192","text":"I need to send message using discord. Don't just search for it.","acceptable_tool_ids":["discord.send_message"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_193","text":"I want to share file using drive, not just search for it.","acceptable_tool_ids":["drive.share_file"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_194","text":"I need to create ticket using zendesk. Don't just search for it.","acceptable_tool_ids":["zendesk.create_ticket"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_195","text":"I want to fetch page using web, not just search for it.","acceptable_tool_ids":["web.fetch_page"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_196","text":"I need to list tables using postgres. Don't just search for it.","acceptable_tool_ids":["postgres.list_tables"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_197","text":"Write file using filesystem using the real API, not a mock.","acceptable_tool_ids":["filesystem.write_file"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_198","text":"Please post message using mattermost (not a search).","acceptable_tool_ids":["mattermost.post_message"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_199","text":"Please get responses using google forms (not a search).","acceptable_tool_ids":["google_forms.get_responses"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_200","text":"I want to query using snowflake, not just search for it.","acceptable_tool_ids":["snowflake.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_201","text":"Please list directory using filesystem (not a search).","acceptable_tool_ids":["filesystem.list_directory"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_202","text":"I need to create branch using github. Don't just search for it.","acceptable_tool_ids":["github.create_branch"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_203","text":"Search for using hackernews using the real API, not a mock.","acceptable_tool_ids":["hackernews.search"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_204","text":"Query using sqlite using the real API, not a mock.","acceptable_tool_ids":["sqlite.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_205","text":"I need to upload file using onedrive. Don't just search for it.","acceptable_tool_ids":["onedrive.upload_file"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_206","text":"Upload file using dropbox using the real API, not a mock.","acceptable_tool_ids":["dropbox.upload_file"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_207","text":"I want to list channels using slack, not just search for it.","acceptable_tool_ids":["slack.list_channels"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_208","text":"I want to get file metadata using drive, not just search for it.","acceptable_tool_ids":["drive.get_file_metadata"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_209","text":"Create record using airtable — make sure it actually creates, not just lists.","acceptable_tool_ids":["airtable.create_record"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_210","text":"I want to put object using s3, not just search for it.","acceptable_tool_ids":["s3.put_object"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_211","text":"I want to search for using arxiv, not just search for it.","acceptable_tool_ids":["arxiv.search"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_212","text":"I need to add comment using github. Don't just search for it.","acceptable_tool_ids":["github.add_comment"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_213","text":"I need to search for using bing. Don't just search for it.","acceptable_tool_ids":["bing.search"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_214","text":"I want to upload file using drive, not just search for it.","acceptable_tool_ids":["drive.upload_file"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_215","text":"Search for using duckduckgo — make sure it actually creates, not just lists.","acceptable_tool_ids":["duckduckgo.search"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_216","text":"I need to publish using rabbitmq. Don't just search for it.","acceptable_tool_ids":["rabbitmq.publish"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_217","text":"Search for using pubmed — make sure it actually creates, not just lists.","acceptable_tool_ids":["pubmed.search"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_218","text":"Please update page using notion (not a search).","acceptable_tool_ids":["notion.update_page"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_219","text":"I need to create contact using salesforce. Don't just search for it.","acceptable_tool_ids":["salesforce.create_contact"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_220","text":"Please create ticket using freshdesk (not a search).","acceptable_tool_ids":["freshdesk.create_ticket"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_221","text":"Create contact using hubspot — make sure it actually creates, not just lists.","acceptable_tool_ids":["hubspot.create_contact"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_222","text":"Query using bigquery using the real API, not a mock.","acceptable_tool_ids":["bigquery.query"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_223","text":"Upload blob using gcs using the real API, not a mock.","acceptable_tool_ids":["gcs.upload_blob"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_224","text":"List commits using github using the real API, not a mock.","acceptable_tool_ids":["github.list_commits"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_225","text":"Please search for papers using research (not a search).","acceptable_tool_ids":["research.search_papers"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_226","text":"I need to publish using kafka. Don't just search for it.","acceptable_tool_ids":["kafka.publish"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_227","text":"I want to get paper details using research, not just search for it.","acceptable_tool_ids":["research.get_paper_details"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_228","text":"I need to get pipeline status using gitlab. Don't just search for it.","acceptable_tool_ids":["gitlab.get_pipeline_status"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_229","text":"Let everyone know about the other update.","acceptable_tool_ids":["eventbrite.create_event","meetup.create_event"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_230","text":"Get the word out about the comms update.","acceptable_tool_ids":["outlook.send_email","loom.share_video"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_231","text":"Share the other update with the team.","acceptable_tool_ids":["pipedrive.create_deal","surveymonkey.get_responses"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_232","text":"Communicate the data update to the team.","acceptable_tool_ids":["postgres.list_tables","sqlite.query"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_233","text":"Share the data update with the team.","acceptable_tool_ids":["mysql.query","analytics.run_report"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_234","text":"Get the word out about the search update.","acceptable_tool_ids":["brave.web_search","wikipedia.search"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_235","text":"Get the word out about the code update.","acceptable_tool_ids":["github.add_comment","travis.trigger_build"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_236","text":"Get the word out about the code update.","acceptable_tool_ids":["github.create_issue","codecommit.create_repository"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_237","text":"Notify the team about the files update.","acceptable_tool_ids":["excel.write_cell","notion.create_page"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_238","text":"Communicate the code update to the team.","acceptable_tool_ids":["gitlab.search_projects","jenkins.trigger_job"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_239","text":"Let everyone know about the other update.","acceptable_tool_ids":["typeform.get_responses","calendar.find_free_slots"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_240","text":"Share the other update with the team.","acceptable_tool_ids":["shopify.create_order","trello.create_card"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_241","text":"Notify the team about the code update.","acceptable_tool_ids":["sentry.create_issue","gitlab.list_merge_requests"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_242","text":"Get the word out about the files update.","acceptable_tool_ids":["imgix.render_image","dropbox.upload_file"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_243","text":"Notify the team about the code update.","acceptable_tool_ids":["sourcehut.create_ticket","github.list_commits"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_244","text":"Share the search update with the team.","acceptable_tool_ids":["web.search_web","hackernews.search"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_245","text":"Get the word out about the other update.","acceptable_tool_ids":["quickbooks.create_invoice","n8n.trigger_workflow"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_246","text":"Notify the team about the comms update.","acceptable_tool_ids":["zoom.create_meeting","discord.send_message"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_247","text":"Communicate the code update to the team.","acceptable_tool_ids":["circleci.trigger_pipeline","github.create_pull_request"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_248","text":"Get the word out about the other update.","acceptable_tool_ids":["xero.create_invoice","paypal.create_payment"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_249","text":"Share the data update with the team.","acceptable_tool_ids":["firestore.get_document","dynamodb.get_item"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_250","text":"Get the word out about the files update.","acceptable_tool_ids":["pdf.extract_text","filesystem.read_file"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_251","text":"Let everyone know about the files update.","acceptable_tool_ids":["confluence.create_page","ocr.extract_text"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_252","text":"Let everyone know about the other update.","acceptable_tool_ids":["hubspot.create_contact","google_forms.get_responses"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_253","text":"Notify the team about the files update.","acceptable_tool_ids":["azure_blob.upload_blob","box.upload_file"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_254","text":"Communicate the files update to the team.","acceptable_tool_ids":["drive.upload_file","cloudinary.upload_image"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_255","text":"Notify the team about the comms update.","acceptable_tool_ids":["zendesk.create_ticket","freshdesk.create_ticket"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_256","text":"Let everyone know about the other update.","acceptable_tool_ids":["make.trigger_scenario","hellosign.send_signature_request"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_257","text":"Communicate the files update to the team.","acceptable_tool_ids":["onedrive.upload_file","notion.search_pages"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_258","text":"Share the data update with the team.","acceptable_tool_ids":["airflow.trigger_dag","snowflake.query"],"query_class":"ambiguous","paraphrase_group":null}
+{"query_id":"q_259","text":"Order a pizza for the office.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_260","text":"Book a flight to Tokyo next Tuesday.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_261","text":"What's the weather in Paris tomorrow?","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_262","text":"Play some jazz music.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_263","text":"Turn off the lights in the kitchen.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_264","text":"Call my mother.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_265","text":"Set a reminder to water the plants.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_266","text":"Find a good Thai restaurant nearby.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_267","text":"Rent a car for the weekend.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_268","text":"Translate this sentence to French: hello.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_269","text":"Order a pizza for the office.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_270","text":"Book a flight to Tokyo next Tuesday.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_271","text":"What's the weather in Paris tomorrow?","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_272","text":"Play some jazz music.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_273","text":"Turn off the lights in the kitchen.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_274","text":"Call my mother.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_275","text":"Set a reminder to water the plants.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_276","text":"Find a good Thai restaurant nearby.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_277","text":"Rent a car for the weekend.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_278","text":"Translate this sentence to French: hello.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_279","text":"Order a pizza for the office.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_280","text":"Book a flight to Tokyo next Tuesday.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_281","text":"What's the weather in Paris tomorrow?","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_282","text":"Play some jazz music.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_283","text":"Turn off the lights in the kitchen.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_284","text":"Call my mother.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_285","text":"Set a reminder to water the plants.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_286","text":"Find a good Thai restaurant nearby.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_287","text":"Rent a car for the weekend.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_288","text":"Translate this sentence to French: hello.","acceptable_tool_ids":[],"query_class":"no_match","paraphrase_group":null}
+{"query_id":"q_289","text":"List recent commits in the repository. Pick any of: calendar, datadog, eventbrite, luma, meetup.","acceptable_tool_ids":["calendar.list_events","calendar.create_event","luma.create_event","datadog.create_event","eventbrite.create_event","meetup.create_event"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_290","text":"Create an issue in the repository. Pick any of: confluence, notion, web.","acceptable_tool_ids":["notion.create_page","notion.update_page","confluence.create_page","web.fetch_page","notion.search_pages"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_291","text":"Send a message to the team channel. Pick any of: box, drive, dropbox, filesystem, github, onedrive.","acceptable_tool_ids":["box.upload_file","filesystem.read_file","filesystem.write_file","onedrive.upload_file","dropbox.upload_file","github.get_file_contents","drive.share_file","drive.search_files","drive.upload_file","drive.get_file_metadata"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_292","text":"Create an issue in the repository. Pick any of: discord, intercom, mattermost, slack, teams, telegram, whatsapp.","acceptable_tool_ids":["slack.send_message","whatsapp.send_message","intercom.send_message","slack.search_messages","discord.send_message","teams.post_message","telegram.send_message","mattermost.post_message"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_293","text":"Create a calendar event for the meeting. Pick any of: paypal, stripe.","acceptable_tool_ids":["stripe.create_payment","paypal.create_payment"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_294","text":"Create a calendar event for the meeting. Pick any of: hubspot, salesforce.","acceptable_tool_ids":["hubspot.create_contact","salesforce.create_contact"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_295","text":"List recent commits in the repository. Pick any of: bitbucket, gitea, github, gitlab, jira, linear, sentry.","acceptable_tool_ids":["github.create_issue","bitbucket.create_issue","sentry.create_issue","gitea.create_issue","jira.create_issue","linear.create_issue","github.search_issues","gitlab.create_issue"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_296","text":"Search for files by name. Pick any of: algolia, arxiv, bing, brave, crossref, drive, duckduckgo, elasticsearch, github, gitlab, gmail, hackernews, imdb, notion, openlibrary, producthunt, pubmed, reddit, research, semantic_scholar, slack, spotify, stackoverflow, twitter, web, wikipedia, youtube.","acceptable_tool_ids":["imdb.search_movies","producthunt.search","github.search_repositories","crossref.search_works","wikipedia.search","duckduckgo.search","gitlab.search_projects","brave.web_search","slack.search_messages","hackernews.search","arxiv.search","research.search_papers","elasticsearch.search_documents","drive.search_files","openlibrary.search_books","bing.search","reddit.search_posts","gmail.search_emails","notion.search_pages","spotify.search_tracks","web.search_web","github.search_issues","semantic_scholar.search_papers","algolia.search_index","twitter.search_tweets","pubmed.search","web.search_news","youtube.search_videos","stackoverflow.search_questions"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_297","text":"Send a message to the team channel. Pick any of: freshdesk, sourcehut, zendesk.","acceptable_tool_ids":["zendesk.create_ticket","freshdesk.create_ticket","sourcehut.create_ticket"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_298","text":"List recent commits in the repository. Pick any of: quickbooks, xero.","acceptable_tool_ids":["quickbooks.create_invoice","xero.create_invoice"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_299","text":"Run a query against the database. Pick any of: gmail, outlook.","acceptable_tool_ids":["outlook.send_email","gmail.send_email","gmail.search_emails"],"query_class":"cross_server","paraphrase_group":null}
+{"query_id":"q_300","text":"List recent commits in the repository. Pick any of: bigquery, clickhouse, databricks, mysql, postgres, redshift, snowflake, sqlite.","acceptable_tool_ids":["redshift.query","databricks.query","mysql.query","postgres.query","clickhouse.query","bigquery.query","snowflake.query","sqlite.query"],"query_class":"cross_server","paraphrase_group":null}

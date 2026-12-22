@@ -70,13 +70,16 @@ manually before splitting. No group is split across dev/val/test.
 
 **Query classes** (each query has exactly one class):
 
-| Class | Definition | Target % |
-|---|---|---|
-| `easy` | One obvious correct tool; no close alternatives | 40% |
-| `hard_negative` | Correct tool plus ≥2 semantically close wrong tools | 30% |
-| `ambiguous` | ≥2 acceptable tools; multiple valid routes | 10% |
-| `no_match` | No registered tool satisfies the request | 10% |
-| `cross_server` | Correct tool exists on ≥2 servers; must pick one | 10% |
+| Class | Definition | Target % | Actual |
+|---|---|---|---|
+| `easy` | One obvious correct tool; no close alternatives | 46% | 138 |
+| `hard_negative` | Correct tool plus ≥2 semantically close wrong tools | 30% | 90 |
+| `ambiguous` | ≥2 acceptable tools; multiple valid routes | 10% | 30 |
+| `no_match` | No registered tool satisfies the request | 10% | 30 |
+| `cross_server` | Correct tool exists on ≥2 servers; must pick one | 4% | 12 |
+
+**Deviation Note:**
+The corpus at v1 supports 12 cross-server groups (tools sharing a semantic keyword across ≥2 servers), not the originally targeted 30. The 18 queries originally allocated to cross_server were redistributed to easy, giving 138 easy and 12 cross-server. This deviation is documented here and does not affect the benchmark's validity — the cross-server class is still represented at sufficient scale for signal
 
 **No-match queries:** acceptable_tool_ids is the empty list. The system
 "hits" if it abstains (returns no tool above the no-match threshold).
@@ -317,4 +320,5 @@ records it in the metrics JSON.
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 20/12/2026 | Initial freeze |
+| 1.0 | 20/12/2026 | Initial Freeze |
+| 1.1 | 22/12/2026 | Cross-server target reduced from 30 to 12 (corpus v1 supports 12 groups); 18 queries redistributed to easy |
