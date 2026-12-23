@@ -355,9 +355,15 @@ def _hard_neg_contradiction(tool: Tool, distractors: list[Tool]) -> str:
             else:
                 phrases.append(f"{d_action} it")
         elif d_obj and d_obj != correct_obj:
-            # Same action, different object — use the object
-            phrases.append(f"a {d_obj.replace('_', ' ')}")
-
+            obj_readable = d_obj.replace("_", " ")
+            # If the object looks plural, don't use an article
+            if obj_readable.endswith("s") and not obj_readable.endswith("ss"):
+                phrases.append(obj_readable)
+            else:
+                phrases.append(f"{_article(obj_readable)} {obj_readable}")
+def _article(word: str) -> str:
+    """Return 'an' if word starts with a vowel sound, else 'a'."""
+    return "an" if word[0].lower() in "aeiou" else "a"
     # Dedupe, preserve order
     seen = set()
     unique = []
