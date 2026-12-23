@@ -241,19 +241,19 @@
 {"query_id":"q_241","text":"How do I create invite using calendly?","acceptable_tool_ids":["calendly.create_invite"],"query_class":"easy","paraphrase_group":"easy_calendly.create_invite"}
 {"query_id":"q_242","text":"Create event using calendar using the real API, not find it or update it.","acceptable_tool_ids":["calendar.create_event"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_243","text":"I need to upload file using drive. Don't just download it or share it.","acceptable_tool_ids":["drive.upload_file"],"query_class":"hard_negative","paraphrase_group":null}
-{"query_id":"q_244","text":"List merge requests using gitlab using the real API, not a issues or search for it.","acceptable_tool_ids":["gitlab.list_merge_requests"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_244","text":"List merge requests using gitlab using the real API, not issues or search for it.","acceptable_tool_ids":["gitlab.list_merge_requests"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_245","text":"Get file metadata using drive — make sure it actually does it, not just download it or share it.","acceptable_tool_ids":["drive.get_file_metadata"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_246","text":"Please cite paper using research (not download it or get it).","acceptable_tool_ids":["research.cite_paper"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_247","text":"Get paper details using research — make sure it actually does it, not just cite it or download it.","acceptable_tool_ids":["research.get_paper_details"],"query_class":"hard_negative","paraphrase_group":null}
-{"query_id":"q_248","text":"Please create branch using github (not a pull request or a issue).","acceptable_tool_ids":["github.create_branch"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_248","text":"Please create branch using github (not a pull request or an issue).","acceptable_tool_ids":["github.create_branch"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_249","text":"I want to write file using filesystem, not just read it.","acceptable_tool_ids":["filesystem.write_file"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_250","text":"Please read file using filesystem (not write it or append it).","acceptable_tool_ids":["filesystem.read_file"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_251","text":"Please update page using notion (not create it).","acceptable_tool_ids":["notion.update_page"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_252","text":"I need to create record using airtable. Don't just delete it or update it.","acceptable_tool_ids":["airtable.create_record"],"query_class":"hard_negative","paraphrase_group":null}
-{"query_id":"q_253","text":"I want to list commits using github, not just a pull requests or a issues.","acceptable_tool_ids":["github.list_commits"],"query_class":"hard_negative","paraphrase_group":null}
-{"query_id":"q_254","text":"Create pull request using github — make sure it actually does it, not just a issue.","acceptable_tool_ids":["github.create_pull_request"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_253","text":"I want to list commits using github, not just pull requests or issues.","acceptable_tool_ids":["github.list_commits"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_254","text":"Create pull request using github — make sure it actually does it, not just an issue.","acceptable_tool_ids":["github.create_pull_request"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_255","text":"Please share file using drive (not download it or upload it).","acceptable_tool_ids":["drive.share_file"],"query_class":"hard_negative","paraphrase_group":null}
-{"query_id":"q_256","text":"I want to list pull requests using github, not just a commits or a issues.","acceptable_tool_ids":["github.list_pull_requests"],"query_class":"hard_negative","paraphrase_group":null}
+{"query_id":"q_256","text":"I want to list pull requests using github, not just commits or issues.","acceptable_tool_ids":["github.list_pull_requests"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_257","text":"Create issue using github — make sure it actually does it, not just a pull request or close it.","acceptable_tool_ids":["github.create_issue"],"query_class":"hard_negative","paraphrase_group":null}
 {"query_id":"q_258","text":"I need to create a ticket.","acceptable_tool_ids":["zendesk.create_ticket","freshdesk.create_ticket","sourcehut.create_ticket"],"query_class":"ambiguous","paraphrase_group":null}
 {"query_id":"q_259","text":"Upload this file.","acceptable_tool_ids":["box.upload_file","onedrive.upload_file","dropbox.upload_file","drive.upload_file"],"query_class":"ambiguous","paraphrase_group":null}

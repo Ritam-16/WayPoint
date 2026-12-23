@@ -335,49 +335,54 @@ def _verb_phrase(tool: Tool) -> str:
     return f"{verb} using {server}"
 
 
-def _hard_neg_contradiction(tool: Tool, distractors: list[Tool]) -> str:
-    """Build a natural 'not just X' phrase from the distractors.
+def _article(word: str) -> str:
+    """Return 'an' if word starts with a vowel, otherwise 'a'."""
+    if not word:
+        return "a"
+    return "an" if word[0].lower() in "aeiou" else "a"
 
-    When a distractor has a different action verb from the correct tool,
-    use the action verb: "not just search for it" (search != create).
-    When a distractor has the same action verb but a different object,
-    use the object: "not a pull request" (pull_request != issue).
-    """
+
+def _hard_neg_contradiction(tool: Tool, distractors: list[Tool]) -> str:
+    """Build a natural contradiction phrase from the distractors."""
     correct_action, correct_obj = _parse_tool_name(tool.name)
 
     phrases: list[str] = []
+
     for d in distractors:
         d_action, d_obj = _parse_tool_name(d.name)
+
         if d_action and d_action != correct_action:
-            # Different action — use the action verb
             if d_action in {"search", "look up"}:
                 phrases.append(f"{d_action} for it")
             else:
                 phrases.append(f"{d_action} it")
+
         elif d_obj and d_obj != correct_obj:
             obj_readable = d_obj.replace("_", " ")
-            # If the object looks plural, don't use an article
+
             if obj_readable.endswith("s") and not obj_readable.endswith("ss"):
                 phrases.append(obj_readable)
             else:
                 phrases.append(f"{_article(obj_readable)} {obj_readable}")
-def _article(word: str) -> str:
-    """Return 'an' if word starts with a vowel sound, else 'a'."""
-    return "an" if word[0].lower() in "aeiou" else "a"
-    # Dedupe, preserve order
-    seen = set()
-    unique = []
-    for p in phrases:
-        if p not in seen:
-            seen.add(p)
-            unique.append(p)
+
+    # Remove duplicates while preserving order.
+    seen: set[str] = set()
+    unique: list[str] = []
+
+    for phrase in phrases:
+        if phrase not in seen:
+            seen.add(phrase)
+            unique.append(phrase)
 
     if not unique:
         return "something else"
+
     if len(unique) == 1:
         return unique[0]
+
     if len(unique) == 2:
         return f"{unique[0]} or {unique[1]}"
+
     return f"{', '.join(unique[:-1])}, or {unique[-1]}"
 
 
@@ -422,7 +427,7 @@ def assign_splits(queries: list[Query], rng: random.Random) -> dict:
     splits: dict[str, list[str]] = {"dev": [], "val": [], "test": []}
     split_of_group: dict[str, str] = {}
 
-    for cls, cls_groups in by_class.values():
+    for cls_groups in by_class.values():
         n = len(cls_groups)
         # For small classes (n <= 4), spread across all splits when possible
         # so every class can be evaluated on val and test. Paraphrase-group
@@ -549,11 +554,11 @@ def build() -> tuple[list[Query], dict]:
     name_to_tools_hn: dict[str, list[Tool]] = {}
     for t in tools:
         name_to_tools_hn.setdefault(t.name, []).append(t)
-    for name, group in name_to_tools_hn.values():
+    for group in name_to_tools_hn.values():
         if len(group) >= 2:
             for t in group:
-                if t.layer in ("real", "synthetic"):
-                    hard_neg_candidates.append(t)
+             if t.layer in ("real", "synthetic"):
+                hard_neg_candidates.append(t)
     for t in tools:
         if t.layer == "decoy":
             siblings = [
