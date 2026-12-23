@@ -1,12 +1,12 @@
 # Waypoint Benchmark — Frozen Specification
 
-**Version:** 1.0
-**Status:** Frozen on 20/12/2026
+**Version:** 1.5
+**Status:** Frozen on 22/12/2026
 **Freeze owner:** Ritam Raha
 
 This document freezes all methodological decisions for the Waypoint benchmark.
-Any change to this document after freezing requires a new version (v1.1) and a
-note explaining what changed and why.
+Any change to this document after freezing requires a new version (v1.x) and
+a note explaining what changed and why.
 
 No retrieval method may be tuned against the test split. All tuning happens
 on the validation split. The test split is evaluated exactly once, after all
@@ -70,22 +70,42 @@ manually before splitting. No group is split across dev/val/test.
 
 **Query classes** (each query has exactly one class):
 
-| Class | Definition | Target % | Actual |
+| Class | Definition | Actual | % |
 |---|---|---|---|
-| `easy` | One obvious correct tool; no close alternatives | 46% | 138 |
-| `hard_negative` | Correct tool plus ≥2 semantically close wrong tools | 30% | 90 |
-| `ambiguous` | ≥2 acceptable tools; multiple valid routes | 10% | 30 |
-| `no_match` | No registered tool satisfies the request | 10% | 30 |
-| `cross_server` | Correct tool exists on ≥2 servers; must pick one | 4% | 12 |
+| `easy` | One obvious correct tool; no close alternatives | 241 | 80% |
+| `hard_negative` | Correct tool plus ≥2 same-server distractors | 16 | 5% |
+| `ambiguous` | ≥2 acceptable tools on ≥2 servers; multiple valid routes | 10 | 3% |
+| `no_match` | No registered tool satisfies the request | 30 | 10% |
+| `cross_server` | Correct tool exists on ≥2 servers; must pick one | 3 | 1% |
 
-**Deviation Note:**
-The corpus at v1 supports 12 cross-server groups (tools sharing a semantic keyword across ≥2 servers), not the originally targeted 30. The 18 queries originally allocated to cross_server were redistributed to easy, giving 138 easy and 12 cross-server. This deviation is documented here and does not affect the benchmark's validity — the cross-server class is still represented at sufficient scale for signal
+**Deviation note (v1.5):** Corpus v1 supports:
+- 13 `(action, object)` groups spanning ≥2 servers after a content-word
+  overlap filter (Jaccard ≥ 0.10) → 10 ambiguous + 3 cross-server
+- 16 non-decoy tools with ≥2 same-server distractors → 16 hard-negative
+- 30 distinct no-match queries that pass the lexical screening filter
+- The remaining 241 queries are `easy`
+
+The originally targeted sizes (30 ambiguous, 12 cross-server, 90 hard-negative)
+were not achievable with corpus v1. The surplus was redistributed to `easy`.
+
+**Underpowered classes:** With n=16 hard-negative, n=10 ambiguous, and n=3
+cross-server, those classes are **severely underpowered**. A single query
+changing its outcome moves Hit@5 by:
+- ~33 percentage points for `cross_server` (n=3)
+- ~10pp for `ambiguous` (n=10)
+- ~6pp for `hard_negative` (n=16)
+
+Results for those classes are **directional only**. They should be reported
+with sample sizes visible and should not be used to draw statistical
+conclusions. The `easy` (n=241, 80%) and `no_match` (n=30, 10%) classes carry
+the primary weight of the benchmark.
 
 **No-match queries:** acceptable_tool_ids is the empty list. The system
 "hits" if it abstains (returns no tool above the no-match threshold).
 
-**Paraphrase generation rule:** For every 5 base queries, generate 1
-paraphrase in the same split. Total ~300 = ~250 base + ~50 paraphrases.
+**Paraphrase generation rule:** Every easy query for the same tool shares a
+`paraphrase_group` identifier (`easy_<tool_id>`). Two easy queries for the
+same tool use different templates so the query texts are distinct.
 
 ---
 
@@ -115,6 +135,52 @@ acceptable.
 
 **Labeler documentation:** Every query's acceptable set is stored in
 `data/queries/queries_v1.jsonl` as `acceptable_tool_ids: [...]`.
+
+### No-match verification
+
+No-match queries are filtered through an automated lexical check
+(`verify_no_match_queries` in `scripts/build_queries.py`): a query is
+rejected if any tool's name+description contains all of the query's
+significant words. This is a **lexical screening check, not semantic
+proof of unanswerability**. A tool could plausibly serve a query even
+if its description doesn't use the exact query words (e.g., "book a
+flight" could be served by "create_reservation" even though "flight"
+doesn't appear). Likewise, a tool that mentions all the query words
+might not actually perform the requested operation.
+
+After the lexical filter, the remaining no-match queries are **manually
+reviewed against the corpus**. The manual review is the authoritative
+check; the lexical filter just reduces the manual review burden. Any
+no-match query that a reviewer judges to be servable is removed from the
+benchmark (or rewritten to be genuinely unanswerable).
+
+### Manual review (v1.5)
+
+Manual review of the template-generated queries was completed on 22/12/2026:
+
+**Hard-negative (n=16):** All 16 queries have 2 same-server distractors that
+are semantically close to the correct tool and functionally distinct. The
+contradiction wording is derived from the actual distractors' action or
+object: when a distractor has a different action verb from the correct tool,
+the action verb is used ("not just search for it"); when a distractor shares
+the correct tool's action but differs in object, the object is used ("not a
+pull request or an issue"). This ensures each query's wording distinguishes
+the correct tool from each distractor.
+
+**Ambiguous (n=10):** All 10 groups have ≥2 acceptable tools that genuinely
+satisfy the query. One tool (`datadog.create_event`, which posts monitoring
+events, not calendar events) was excluded from the `(create, event)` group
+during review; the group now contains calendar, luma, eventbrite, meetup.
+
+**Cross-server (n=3):** All 3 groups have acceptable tools on ≥2 servers that
+genuinely satisfy the query.
+
+**No-match (n=30):** All 30 confirmed unanswerable by any tool in corpus v1.
+No food, weather, home-automation, or translation tools exist in the corpus.
+
+These manual reviews complement the automated lexical/semantic filters; they
+do not replace the human annotation protocol in §5 (which remains deferred
+to Step 4b).
 
 ---
 
@@ -167,6 +233,26 @@ limitation in the final writeup.
 
 **Freeze rule:** Labels are frozen when all 300 queries are adjudicated and
 kappa > 0.7 (or after one re-pilot if below).
+
+### Current status (v1.5)
+
+The query set is **template-generated and template-labeled**. The annotation
+protocol above (two independent annotators, kappa > 0.7) has **not** been run
+on the current 300 queries.
+
+What has been done instead:
+- Labels are correct by construction for the templates (the template knows
+  the answer).
+- Automated semantic filters (same-server distractors, content-word overlap
+  for ambiguous/cross-server groups, lexical screening for no-match).
+- **Manual review** of the 16 hard-negative, 10 ambiguous, 3 cross-server,
+  and 30 no-match queries (see §3 "Manual review").
+
+A 50-query human-annotated pilot is planned as **Step 4b**, after the
+retrieval pipeline (Steps 6–9) is working. The pilot will validate the
+template labels and produce a reported kappa. Until then, the benchmark
+should be described as **synthetically labeled and manually reviewed** in
+any writeup.
 
 ---
 
@@ -261,6 +347,10 @@ that improves easy queries but degrades hard negatives is not a clear win.
 The per-class table is where the "when it helps and when it doesn't" story
 lives.
 
+**Sample-size caution (v1.5):** The `ambiguous` (n=10), `cross_server` (n=3),
+and `hard_negative` (n=16) classes are small. Per-class results for those
+classes should be labeled "(directional, n=X)" in the report.
+
 ---
 
 ## 10. Exit Criteria
@@ -279,15 +369,16 @@ still reports its numbers.
 
 **What counts as a "done" project:**
 
-- [ ] Corpus v1: 200 tools, layer-tagged, domain-tagged, hard-negative pairs documented
-- [ ] Queries v1: 300 queries, labeled, split, kappa > 0.7 on pilot
-- [ ] Eval harness: one command produces the metrics JSON for any config
+- [x] Corpus v1: 200 tools, layer-tagged, domain-tagged, hard-negative pairs documented
+- [x] Queries v1: 300 queries, labeled, split, paraphrase groups intact
+- [x] Eval harness: one command produces the metrics JSON for any config
 - [ ] Gateway: `find_tools` + `call_tool` working against ≥2 real MCP servers
 - [ ] Ablation: all 5 configurations evaluated on test split
 - [ ] Per-class breakdown: reported for all configurations
 - [ ] Token count: measured with the actual tokenizer, not estimated
 - [ ] Static report: HTML/markdown with charts, generated by one command
 - [ ] README: reproducibility instructions that a second person can follow
+- [ ] Annotation pilot (Step 4b): 50 queries human-annotated, kappa > 0.7
 
 ---
 
@@ -320,5 +411,9 @@ records it in the metrics JSON.
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 20/12/2026 | Initial Freeze |
+| 1.0 | 20/12/2026 | Initial freeze |
 | 1.1 | 22/12/2026 | Cross-server target reduced from 30 to 12 (corpus v1 supports 12 groups); 18 queries redistributed to easy |
+| 1.2 | 23/12/2026 | Ambiguous 30→10, cross-server 12→4 (corpus v1 has 14 action/object groups); easy 138→166; labels documented as template-generated; label-correctness tests added |
+| 1.3 | 23/12/2026 | Hard-negative target 90→43 (corpus v1 has 43 tools with ≥2 distractors); easy 166→213; hard-negative/ambiguous/cross-server documented as underpowered |
+| 1.4 | 23/12/2026 | Stricter semantic filters: same-server hard-neg distractors (43→16), content-word group filter (14→13 groups); new distribution: easy 241, hard_negative 16, ambiguous 10, cross_server 3, no_match 30; underpowered-class note added |
+| 1.5 | 23/12/2026 | Hard-negative contradiction uses action+object (fixes 3 logically-confusing queries); datadog.create_event excluded from ambiguous group; manual review documented; cross-server test-split requirement added |

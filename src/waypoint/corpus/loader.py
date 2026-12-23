@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from waypoint.corpus.schema import Tool, Query
+from waypoint.corpus.schema import Query, Tool
 
 
 def load_tools(path: Path) -> list[Tool]:

@@ -8,8 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from waypoint.corpus.loader import load_tools, load_queries
-from waypoint.corpus.registry import InMemoryToolRegistry
+from waypoint.corpus.loader import load_queries, load_tools
 
 CORPUS_PATH = Path("data/corpus/tools_v1.jsonl")
 QUERIES_PATH = Path("data/queries/queries_v1.jsonl")
@@ -40,11 +39,49 @@ def test_unique_query_ids():
 def test_all_query_classes_present():
     queries = load_queries(QUERIES_PATH)
     classes = Counter(q.query_class for q in queries)
-    assert classes["easy"] == 138, f"expected 138 easy, got {classes['easy']}"
-    assert classes["hard_negative"] == 90, f"expected 90 hard_negative, got {classes['hard_negative']}"
-    assert classes["ambiguous"] == 30, f"expected 30 ambiguous, got {classes['ambiguous']}"
+    assert classes["easy"] == 241, f"expected 241 easy, got {classes['easy']}"
+    assert classes["hard_negative"] == 16, f"expected 16 hard_negative, got {classes['hard_negative']}"
+    assert classes["ambiguous"] == 10, f"expected 10 ambiguous, got {classes['ambiguous']}"
     assert classes["no_match"] == 30, f"expected 30 no_match, got {classes['no_match']}"
-    assert classes["cross_server"] == 12, f"expected 12 cross_server, got {classes['cross_server']}"
+    assert classes["cross_server"] == 3, f"expected 3 cross_server, got {classes['cross_server']}"
+
+
+def test_easy_queries_for_same_tool_share_paraphrase_group():
+    """Two easy queries about the same tool must share a paraphrase_group,
+    so they land in the same split."""
+    queries = load_queries(QUERIES_PATH)
+    by_tool: dict[str, list] = {}
+    for q in queries:
+        if q.query_class != "easy":
+            continue
+        tool_id = q.acceptable_tool_ids[0]
+        by_tool.setdefault(tool_id, []).append(q)
+
+    for tool_id, qs in by_tool.items():
+        if len(qs) > 1:
+            groups = {q.paraphrase_group for q in qs}
+            assert len(groups) == 1, \
+                f"{tool_id}: queries for same tool have different groups {groups}"
+            assert None not in groups, \
+                f"{tool_id}: queries for same tool have no paraphrase_group"
+
+
+def test_easy_queries_for_same_tool_have_distinct_texts():
+    """Two easy queries about the same tool must have different texts."""
+    queries = load_queries(QUERIES_PATH)
+    by_tool: dict[str, list] = {}
+    for q in queries:
+        if q.query_class != "easy":
+            continue
+        tool_id = q.acceptable_tool_ids[0]
+        by_tool.setdefault(tool_id, []).append(q)
+
+    for tool_id, qs in by_tool.items():
+        if len(qs) > 1:
+            texts = [q.text for q in qs]
+            assert len(texts) == len(set(texts)), \
+                f"{tool_id}: duplicate query texts {texts}"
+
 
 def test_acceptable_tool_ids_exist_in_corpus():
     queries = load_queries(QUERIES_PATH)
@@ -77,6 +114,114 @@ def test_ambiguous_and_cross_server_have_multiple_acceptable():
         if q.query_class in ("ambiguous", "cross_server"):
             assert len(q.acceptable_tool_ids) >= 2, \
                 f"{q.query_id}: {q.query_class} query should have >=2 acceptable tools"
+
+
+def test_ambiguous_queries_share_action_object():
+    """Every acceptable tool in an ambiguous query must share the same
+    (action, object) — the query is not genuinely ambiguous otherwise."""
+    import sys
+    sys.path.insert(0, "scripts")
+    from build_queries import _parse_tool_name
+
+    queries = load_queries(QUERIES_PATH)
+    tools = load_tools(CORPUS_PATH)
+    tool_by_id = {t.tool_id: t for t in tools}
+
+    for q in queries:
+        if q.query_class != "ambiguous":
+            continue
+        parsed = [_parse_tool_name(tool_by_id[tid].name) for tid in q.acceptable_tool_ids]
+        actions = {p[0] for p in parsed}
+        objects = {p[1] for p in parsed}
+        assert len(actions) == 1, f"{q.query_id}: mixed actions {actions}"
+        assert len(objects) == 1, f"{q.query_id}: mixed objects {objects}"
+        assert "" not in actions, f"{q.query_id}: unrecognized action"
+        assert "" not in objects, f"{q.query_id}: unrecognized object"
+
+
+def test_cross_server_queries_share_action_object():
+    """Cross-server queries must share (action, object) AND span >=2 servers."""
+    import sys
+    sys.path.insert(0, "scripts")
+    from build_queries import _parse_tool_name
+
+    queries = load_queries(QUERIES_PATH)
+    tools = load_tools(CORPUS_PATH)
+    tool_by_id = {t.tool_id: t for t in tools}
+
+    for q in queries:
+        if q.query_class != "cross_server":
+            continue
+        acceptable_tools = [tool_by_id[tid] for tid in q.acceptable_tool_ids]
+        parsed = [_parse_tool_name(t.name) for t in acceptable_tools]
+        actions = {p[0] for p in parsed}
+        objects = {p[1] for p in parsed}
+        assert len(actions) == 1, f"{q.query_id}: mixed actions {actions}"
+        assert len(objects) == 1, f"{q.query_id}: mixed objects {objects}"
+        # Cross-server queries must span at least two servers
+        servers = {t.server for t in acceptable_tools}
+        assert len(servers) >= 2, \
+            f"{q.query_id}: cross_server query acceptable tools on only one server: {servers}"
+
+
+def test_hard_negative_queries_have_distractors():
+    """Every hard-negative query's correct tool must have >=2 same-server
+    distractors in the corpus (semantically close wrong tools)."""
+    import sys
+    sys.path.insert(0, "scripts")
+    from build_queries import find_hard_negative_distractors
+
+    queries = load_queries(QUERIES_PATH)
+    tools = load_tools(CORPUS_PATH)
+    tool_by_id = {t.tool_id: t for t in tools}
+
+    for q in queries:
+        if q.query_class != "hard_negative":
+            continue
+        correct_id = q.acceptable_tool_ids[0]
+        correct = tool_by_id[correct_id]
+        distractors = find_hard_negative_distractors(correct, tools, min_distractors=2)
+        assert len(distractors) >= 2, \
+            f"{q.query_id}: correct tool {correct_id} has <2 distractors: {distractors}"
+
+
+def test_no_match_queries_have_distinct_texts():
+    """No-match queries must be distinct — no cycling of templates."""
+    queries = load_queries(QUERIES_PATH)
+    no_match_texts = [q.text for q in queries if q.query_class == "no_match"]
+    assert len(no_match_texts) == len(set(no_match_texts)), \
+        f"duplicate no-match texts: {len(no_match_texts) - len(set(no_match_texts))} duplicates"
+
+
+def test_no_match_queries_pass_lexical_screening():
+    """No-match queries should pass the lexical screening filter (no tool's
+    name+description contains all the query's significant words).
+
+    NOTE: This confirms the generator's filter behaves consistently. It does
+    NOT confirm the queries are genuinely unanswerable — that requires
+    manual semantic review, documented in docs/BENCHMARK.md §3.
+    """
+    import sys
+    sys.path.insert(0, "scripts")
+    from build_queries import verify_no_match_queries
+
+    queries = load_queries(QUERIES_PATH)
+    tools = load_tools(CORPUS_PATH)
+    no_match_texts = [q.text for q in queries if q.query_class == "no_match"]
+    _genuine, rejected = verify_no_match_queries(tools, no_match_texts)
+    assert len(rejected) == 0, f"no-match queries that a tool could serve: {rejected}"
+
+
+def test_paraphrase_group_has_one_query_class():
+    """Every paraphrase group must contain queries of a single class."""
+    queries = load_queries(QUERIES_PATH)
+    by_group: dict[str, set[str]] = {}
+    for q in queries:
+        if q.paraphrase_group:
+            by_group.setdefault(q.paraphrase_group, set()).add(q.query_class)
+    for group, classes in by_group.items():
+        assert len(classes) == 1, \
+            f"{group}: contains multiple query classes {classes}"
 
 
 # ---------------------------------------------------------------------------
@@ -133,7 +278,6 @@ def test_no_paraphrase_group_spans_splits():
 def test_each_class_distributed_across_all_splits():
     queries = load_queries(QUERIES_PATH)
     splits = json.loads(SPLITS_PATH.read_text())
-    query_by_id = {q.query_id: q for q in queries}
     query_split = {}
     for split_name, ids in splits.items():
         for qid in ids:
@@ -144,7 +288,58 @@ def test_each_class_distributed_across_all_splits():
             query_split[q.query_id]
             for q in queries if q.query_class == cls
         )
-        # Every class should appear in at least val or test (not all in dev)
         assert class_splits["dev"] + class_splits["val"] + class_splits["test"] > 0
         assert class_splits["val"] + class_splits["test"] > 0, \
             f"class {cls} has no val/test queries"
+
+
+def test_per_class_split_distribution_is_reasonable():
+    """Each large class (n>=10) should be distributed across all three
+    splits with dev in [0.4, 0.75] and test >= 0.10. Small classes (n<10)
+    only need at least one query in val or test."""
+    queries = load_queries(QUERIES_PATH)
+    splits = json.loads(SPLITS_PATH.read_text())
+    query_split = {}
+    for sname, ids in splits.items():
+        for qid in ids:
+            query_split[qid] = sname
+
+    from collections import defaultdict
+    class_split = defaultdict(Counter)
+    for q in queries:
+        class_split[q.query_class][query_split[q.query_id]] += 1
+
+    for cls, counts in class_split.items():
+        n = counts["dev"] + counts["val"] + counts["test"]
+        if n < 10:
+            assert counts["val"] + counts["test"] > 0, \
+                f"small class {cls} (n={n}) has no val/test queries"
+            continue
+        dev_frac = counts["dev"] / n
+        test_frac = counts["test"] / n
+        assert 0.4 <= dev_frac <= 0.75, \
+            f"class {cls}: dev fraction {dev_frac:.2f} outside [0.4, 0.75] (n={n})"
+        assert test_frac >= 0.1, \
+            f"class {cls}: test fraction {test_frac:.2f} < 0.10 (n={n})"
+
+
+def test_cross_server_has_test_example():
+    """Every class with n >= 3 should have at least one test-split query,
+    so per-class results can be reported on the held-out test set."""
+    queries = load_queries(QUERIES_PATH)
+    splits = json.loads(SPLITS_PATH.read_text())
+    query_split = {}
+    for sname, ids in splits.items():
+        for qid in ids:
+            query_split[qid] = sname
+
+    from collections import defaultdict
+    class_split = defaultdict(Counter)
+    for q in queries:
+        class_split[q.query_class][query_split[q.query_id]] += 1
+
+    for cls, counts in class_split.items():
+        n = counts["dev"] + counts["val"] + counts["test"]
+        if n >= 3:
+            assert counts["test"] >= 1, \
+                f"class {cls} (n={n}) has no test queries; per-class test results not possible"

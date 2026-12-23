@@ -3,20 +3,17 @@
 import inspect
 
 from waypoint.corpus.schema import (
-    Tool,
-    Query,
-    RetrievedTool,
-    CallResult,
-    Outcome,
     Metrics,
+    Query,
+    Tool,
 )
 from waypoint.interfaces import (
-    ToolRegistry,
-    Retriever,
-    ToolExecutor,
+    Cache,
     Evaluator,
     HistoryStore,
-    Cache,
+    Retriever,
+    ToolExecutor,
+    ToolRegistry,
 )
 
 

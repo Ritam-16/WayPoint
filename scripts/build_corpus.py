@@ -9,13 +9,11 @@ Run: python scripts/build_corpus.py
 
 from __future__ import annotations
 
-import hashlib
-import json
 import random
 from pathlib import Path
 
-from waypoint.corpus.schema import Tool
 from waypoint.corpus.loader import write_tools
+from waypoint.corpus.schema import Tool
 
 SEED = 42
 OUT_PATH = Path("data/corpus/tools_v1.jsonl")

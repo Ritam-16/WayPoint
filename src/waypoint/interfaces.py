@@ -13,12 +13,12 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 from waypoint.corpus.schema import (
-    Tool,
-    Query,
-    RetrievedTool,
     CallResult,
     Metrics,
     Outcome,
+    Query,
+    RetrievedTool,
+    Tool,
 )
 
 
