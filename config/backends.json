@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "calc": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["mcp_servers/calc_server.py"],
+      "description": "Minimal calculator + echo MCP server"
+    }
+  }
+}
