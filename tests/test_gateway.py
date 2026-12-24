@@ -64,3 +64,16 @@ def test_call_tool_unknown_server_returns_error(client):
     result = r.json()["result"]
     assert result["success"] is False
     assert "unknown server" in result["error"].lower()
+
+def test_call_tool_invalid_args_returns_error(client):
+    """Calling calc.add with wrong arg types should return success=False."""
+    r = client.post(
+        "/call_tool",
+        json={"tool_id": "calc.add", "args": {"a": "not a number", "b": 3}},
+    )
+    assert r.status_code == 200
+    result = r.json()["result"]
+    assert result["success"] is False, (
+        f"expected success=False for invalid args, got: {result}"
+    )
+    assert result["error"] is not None
