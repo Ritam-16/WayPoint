@@ -48,17 +48,24 @@ class RetrievalEvaluator:
         )
 
         mean_latency = sum(latencies_ms) / len(latencies_ms) if latencies_ms else 0.0
+        p95_latency = (
+            sorted(latencies_ms)[int(0.95 * len(latencies_ms))]
+            if len(latencies_ms) >= 2
+            else mean_latency
+    )
 
         return Metrics(
             retriever_name=retriever.name(),
+            registry_version=self._registry.version(),
             hit_at_1=agg.get("hit_at_1", 0.0),
             hit_at_5=agg.get("hit_at_5", 0.0),
             mrr=agg.get("mrr", 0.0),
             no_match_precision=agg.get("no_match_precision", 0.0),
             no_match_recall=agg.get("no_match_recall", 0.0),
             mean_latency_ms=mean_latency,
+            p95_latency_ms=p95_latency,
             per_class=agg.get("per_class", {}),
-        )
+    )
 
 
 def load_split(split_name: str, queries_path: Path, splits_path: Path) -> list[Query]:

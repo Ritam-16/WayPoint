@@ -59,10 +59,12 @@ class Outcome(BaseModel):
 class Metrics(BaseModel):
     """Benchmark metrics for one retriever configuration."""
     retriever_name: str
+    registry_version: str = ""
     hit_at_1: float
     hit_at_5: float
     mrr: float
     no_match_precision: float
     no_match_recall: float
     mean_latency_ms: float
+    p95_latency_ms: float = 0.0
     per_class: dict[str, dict[str, float]]

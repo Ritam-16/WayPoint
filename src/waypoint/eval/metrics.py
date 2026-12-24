@@ -59,6 +59,9 @@ def aggregate_metrics(
 
     no_match_total = 0
     no_match_correct = 0
+    # False positives for no-match precision: non-no-match queries where
+    # the system incorrectly abstained (returned an empty list).
+    no_match_false_positives = 0
 
     for qid, acceptable in acceptable_by_query.items():
         retrieved = retrieved_by_query.get(qid, [])
@@ -66,6 +69,10 @@ def aggregate_metrics(
             no_match_total += 1
             no_match_correct += no_match_hit(acceptable, retrieved)
             continue
+
+        # Non-no-match query: does the system abstain?
+        if len(retrieved) == 0:
+            no_match_false_positives += 1
 
         for k in k_values:
             hits[k].append(hit_at_k(acceptable, retrieved, k))
@@ -78,7 +85,13 @@ def aggregate_metrics(
     overall["mrr"] = sum(rrs) / len(rrs) if rrs else 0.0
 
     if no_match_total > 0:
-        overall["no_match_precision"] = no_match_correct / no_match_total
+        # Precision: TP / (TP + FP)
+        # TP = no_match_correct, FP = no_match_false_positives
+        denom_precision = no_match_correct + no_match_false_positives
+        overall["no_match_precision"] = (
+            no_match_correct / denom_precision if denom_precision > 0 else 0.0
+        )
+        # Recall: TP / (TP + FN) = no_match_correct / no_match_total
         overall["no_match_recall"] = no_match_correct / no_match_total
     else:
         overall["no_match_precision"] = 1.0

@@ -92,3 +92,47 @@ def test_aggregate_metrics_empty_raises():
     import pytest
     with pytest.raises(ValueError):
         aggregate_metrics({}, {}, {})
+
+def test_aggregate_metrics_no_match_precision_differs_from_recall():
+    """Precision counts false positives (non-no-match queries where the
+    system abstained); recall does not. A system that abstains on a
+    servable query gets precision < 1 but recall can still be 1."""
+    acceptable = {
+        "q1": {"a"},      # servable, but system abstains (retrieved = [])
+        "q2": set(),      # no-match, system correctly abstains
+        "q3": set(),      # no-match, system correctly abstains
+    }
+    retrieved = {
+        "q1": [],         # FP: abstained on a servable query
+        "q2": [],         # TP: correctly abstained
+        "q3": [],         # TP: correctly abstained
+    }
+    query_class = {"q1": "easy", "q2": "no_match", "q3": "no_match"}
+    agg = aggregate_metrics(acceptable, retrieved, query_class)
+    # TP=2, FP=1, FN=0
+    # precision = 2 / (2 + 1) = 0.667
+    # recall = 2 / (2 + 0) = 1.0
+    assert abs(agg["no_match_precision"] - 2 / 3) < 1e-9
+    assert abs(agg["no_match_recall"] - 1.0) < 1e-9
+    assert agg["no_match_precision"] != agg["no_match_recall"]
+
+
+def test_aggregate_metrics_no_match_precision_when_no_false_positives():
+    """If the system never abstains on a servable query, precision = 1.0
+    (as long as no-match queries are handled correctly)."""
+    acceptable = {"q1": {"a"}, "q2": set()}
+    retrieved = {"q1": ["a"], "q2": []}  # q2 correctly abstained
+    query_class = {"q1": "easy", "q2": "no_match"}
+    agg = aggregate_metrics(acceptable, retrieved, query_class)
+    assert agg["no_match_precision"] == 1.0
+    assert agg["no_match_recall"] == 1.0
+
+
+def test_aggregate_metrics_no_match_all_missed():
+    """If the system never abstains, precision = recall = 0.0."""
+    acceptable = {"q1": {"a"}, "q2": set()}
+    retrieved = {"q1": ["a"], "q2": ["b"]}  # q2 should abstain but didn't
+    query_class = {"q1": "easy", "q2": "no_match"}
+    agg = aggregate_metrics(acceptable, retrieved, query_class)
+    assert agg["no_match_precision"] == 0.0
+    assert agg["no_match_recall"] == 0.0
