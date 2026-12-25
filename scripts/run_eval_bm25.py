@@ -15,7 +15,7 @@ from pathlib import Path
 from waypoint.corpus.loader import load_tools
 from waypoint.corpus.registry import InMemoryToolRegistry
 from waypoint.eval.harness import run_eval
-from waypoint.retrieval.bm25 import BM25Retriever, TUNED_SCORE_THRESHOLD
+from waypoint.retrieval.bm25 import TUNED_SCORE_THRESHOLD, BM25Retriever
 
 CORPUS_PATH = Path("data/corpus/tools_v1.jsonl")
 

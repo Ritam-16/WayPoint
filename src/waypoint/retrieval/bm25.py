@@ -22,7 +22,6 @@ from rank_bm25 import BM25Okapi
 from waypoint.corpus.schema import Query, RetrievedTool, Tool
 from waypoint.interfaces import ToolRegistry
 
-
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _MIN_TOKEN_LEN = 3
 
