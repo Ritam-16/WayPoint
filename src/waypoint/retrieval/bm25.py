@@ -22,8 +22,10 @@ from rank_bm25 import BM25Okapi
 from waypoint.corpus.schema import Query, RetrievedTool, Tool
 from waypoint.interfaces import ToolRegistry
 
+
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _MIN_TOKEN_LEN = 3
+
 _STOPWORDS = {
     "the", "and", "for", "with", "from", "that", "this", "have", "will",
     "can", "you", "your", "our", "its", "are", "was", "were", "not", "but",
@@ -34,6 +36,7 @@ _STOPWORDS = {
     "has", "had", "been", "being", "does", "did", "doing", "done",
     "one", "two", "use", "used", "using",
 }
+TUNED_SCORE_THRESHOLD = 5.0
 
 
 def tokenize(text: str) -> list[str]:

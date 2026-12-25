@@ -15,7 +15,7 @@ from pathlib import Path
 from waypoint.corpus.loader import load_tools
 from waypoint.corpus.registry import InMemoryToolRegistry
 from waypoint.eval.harness import run_eval
-from waypoint.retrieval.bm25 import BM25Retriever
+from waypoint.retrieval.bm25 import BM25Retriever, TUNED_SCORE_THRESHOLD
 
 CORPUS_PATH = Path("data/corpus/tools_v1.jsonl")
 
@@ -32,7 +32,7 @@ async def eval_one(split: str, threshold: float, top_k: int) -> None:
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "val", "test", "all"], default="all")
-    parser.add_argument("--threshold", type=float, default=0.0)
+    parser.add_argument("--threshold", type=float, default=TUNED_SCORE_THRESHOLD,)
     parser.add_argument("--sweep-thresholds", type=float, nargs="+", default=None)
     parser.add_argument("--top-k", type=int, default=50)
     args = parser.parse_args()
