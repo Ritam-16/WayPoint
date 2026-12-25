@@ -32,7 +32,7 @@ async def eval_one(split: str, threshold: float, top_k: int) -> None:
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "val", "test", "all"], default="all")
-    parser.add_argument("--threshold", type=float, default=TUNED_SCORE_THRESHOLD,)
+    parser.add_argument("--threshold", type=float, default=TUNED_SCORE_THRESHOLD)
     parser.add_argument("--sweep-thresholds", type=float, nargs="+", default=None)
     parser.add_argument("--top-k", type=int, default=50)
     args = parser.parse_args()
