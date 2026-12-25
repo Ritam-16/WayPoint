@@ -22,9 +22,9 @@ from pydantic import BaseModel
 from waypoint.config import settings
 from waypoint.corpus.registry import InMemoryToolRegistry
 from waypoint.corpus.schema import CallResult, Tool
-from waypoint.eval.baselines import ExposeAllRetriever
 from waypoint.gateway.mcp_client import MCPClientPool
 from waypoint.gateway.meta_tools import WaypointMetaTools
+from waypoint.retrieval.bm25 import BM25Retriever
 
 _backends_path = Path(settings.backends_path)
 
@@ -37,7 +37,7 @@ async def lifespan(app: FastAPI):
     try:
         tools = await pool.list_all_tools()
         registry = InMemoryToolRegistry(tools)
-        retriever = ExposeAllRetriever(registry)  # Step 6 baseline
+        retriever = BM25Retriever(registry)  # Step 6 baseline
         app.state.pool = pool
         app.state.meta_tools = WaypointMetaTools(retriever, pool)
         app.state.registry = registry
