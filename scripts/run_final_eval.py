@@ -18,8 +18,10 @@ from waypoint.config import settings
 from waypoint.corpus.loader import load_tools
 from waypoint.corpus.registry import InMemoryToolRegistry
 from waypoint.eval.harness import run_eval
-from waypoint.retrieval.bm25 import BM25Retriever, TUNED_SCORE_THRESHOLD as BM25_THRESHOLD
-from waypoint.retrieval.dense import DenseRetriever, TUNED_SCORE_THRESHOLD as DENSE_THRESHOLD
+from waypoint.retrieval.bm25 import TUNED_SCORE_THRESHOLD as BM25_THRESHOLD
+from waypoint.retrieval.bm25 import BM25Retriever
+from waypoint.retrieval.dense import TUNED_SCORE_THRESHOLD as DENSE_THRESHOLD
+from waypoint.retrieval.dense import DenseRetriever
 from waypoint.retrieval.hybrid import HybridRetriever
 from waypoint.retrieval.rerank import RerankRetriever
 

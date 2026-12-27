@@ -1,17 +1,12 @@
 """MCP SDK client pool for the gateway.
 
-Manages connections to backend MCP servers. For v1, all servers are stdio
-transport (spawned by the gateway). SSE transport is added in Step 6b.
+Manages connections to backend MCP servers over two transports:
+- stdio: subprocess spawned by the gateway (calc server)
+- sse: HTTP SSE server (echo server on port 8001)
 
-Each server runs in its own dedicated asyncio task that holds the stdio
+Each server runs in its own dedicated asyncio task that holds the transport
 context open. This satisfies anyio's task-affinity requirement: the task
 that enters a context must be the one that exits it.
-
-Usage:
-    pool = MCPClientPool.from_config(Path("config/backends.json"))
-    async with pool:
-        tools = await pool.list_all_tools()
-        result = await pool.call_tool("calc.add", {"a": 2, "b": 3})
 """
 
 from __future__ import annotations
@@ -24,6 +19,7 @@ from pathlib import Path
 from typing import Self
 
 from mcp import ClientSession, StdioServerParameters
+from mcp.client.sse import sse_client
 from mcp.client.stdio import stdio_client
 
 from waypoint.corpus.schema import CallResult, Tool
@@ -64,18 +60,18 @@ class MCPClientPool:
         """Spawn and connect to every configured backend.
 
         Each server runs in its own dedicated asyncio task that enters the
-        stdio_client context, initializes the ClientSession, stores the
+        transport context, initializes the ClientSession, stores the
         session, and then waits forever (until cancelled by __aexit__).
 
-        The task-affinity rule: the task that enters stdio_client must be
-        the task that exits it. By keeping each connection in its own task,
-        the enter and exit happen in the same task.
+        Supports both transports:
+        - stdio: StdioServerParameters(command=sys.executable, args=[...])
+        - sse: sse_client(url) where url is the SSE endpoint (e.g. /sse)
         """
         for server_name, spec in self._config["servers"].items():
-            if spec.get("transport", "stdio") != "stdio":
+            transport = spec.get("transport", "stdio")
+            if transport not in ("stdio", "sse"):
                 raise NotImplementedError(
-                    f"transport {spec['transport']!r} not implemented in Step 6; "
-                    f"SSE transport comes in Step 6b"
+                    f"transport {transport!r} not supported; use 'stdio' or 'sse'"
                 )
 
             ready: asyncio.Future[None] = asyncio.get_running_loop().create_future()
@@ -85,29 +81,38 @@ class MCPClientPool:
                 s: dict = spec,
                 ready_fut: asyncio.Future[None] = ready,
             ) -> None:
-                params = StdioServerParameters(
-                    command=sys.executable,
-                    args=s["args"],
-                )
                 try:
-                    async with (
-                        stdio_client(params) as (read, write),
-                        ClientSession(read, write) as session,
-                    ):
-                        await session.initialize()
-                        self._sessions[name] = session
-                        if not ready_fut.done():
-                            ready_fut.set_result(None)
-                        # Stay alive until cancelled by __aexit__
-                        await asyncio.Event().wait()
+                    if s.get("transport", "stdio") == "stdio":
+                        params = StdioServerParameters(
+                            command=sys.executable,
+                            args=s["args"],
+                        )
+                        async with (
+                            stdio_client(params) as (read, write),
+                            ClientSession(read, write) as session,
+                        ):
+                            await session.initialize()
+                            self._sessions[name] = session
+                            if not ready_fut.done():
+                                ready_fut.set_result(None)
+                            await asyncio.Event().wait()
+                    else:  # sse
+                        url = s["url"]
+                        async with (
+                            sse_client(url) as (read, write),
+                            ClientSession(read, write) as session,
+                        ):
+                            await session.initialize()
+                            self._sessions[name] = session
+                            if not ready_fut.done():
+                                ready_fut.set_result(None)
+                            await asyncio.Event().wait()
                 except BaseException as e:  # noqa: BLE001 — intentional broad catch for startup
                     if not ready_fut.done():
                         ready_fut.set_exception(e)
 
             task = asyncio.create_task(_run_server())
             self._server_tasks[server_name] = task
-
-            # Wait for this server to be ready (or fail)
             await ready
 
     async def list_all_tools(self) -> list[Tool]:
@@ -147,10 +152,7 @@ class MCPClientPool:
         session = self._sessions[server_name]
         try:
             result = await session.call_tool(original_name, args)
-            is_error = (
-                getattr(result, "is_error", False)
-                or getattr(result, "isError", False)
-            )
+            is_error = getattr(result, "is_error", False)
             content_text = _flatten_content(result.content)
             if is_error:
                 return CallResult(
