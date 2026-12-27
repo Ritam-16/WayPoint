@@ -10,6 +10,12 @@
       "transport": "sse",
       "url": "http://127.0.0.1:8001/sse",
       "description": "Echo-over-SSE MCP server"
+    },
+    "corpus": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["mcp_servers/corpus_server.py"],
+      "description": "All 200 benchmark tools exposed as MCP tools"
     }
   }
 }
