@@ -25,6 +25,16 @@
   .links a { padding: 0.6rem 1rem; background: var(--accent); color: white; text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
   .links a.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
   footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+
+  /* Agent playground */
+  .playground { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; margin: 1rem 0; }
+  .playground input { width: 100%; padding: 0.6rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.75rem; }
+  .playground button { padding: 0.6rem 1.2rem; background: var(--accent); color: white; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+  .playground button:hover { opacity: 0.9; }
+  .playground button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .playground .note { color: #444; font-size: 0.95rem; margin: 0.75rem 0; padding: 0.5rem 0.75rem; background: #f5f5f5; border-left: 3px solid var(--accent); }
+  .result-row { display: flex; gap: 1rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); font-family: "SF Mono", Consolas, monospace; font-size: 0.88rem; }
+  .result-row .tool-id { flex: 1; }
 </style>
 </head>
 <body>
@@ -36,6 +46,18 @@
   <strong>The problem:</strong> an AI agent with 200+ MCP tools has to process every tool schema (context overload) and often picks the wrong one.<br><br>
   <strong>What Waypoint does:</strong> the agent calls two meta-tools — <code>find_tools(task)</code> and <code>call_tool(id, args)</code> — and Waypoint returns the top-k relevant tool schemas and dispatches the call to the right backend MCP server. The agent never sees all 203 schemas.<br><br>
   <strong>The benchmark:</strong> 200 tools, 300 labeled queries, 4 retrieval methods (BM25, dense, hybrid, hybrid+rerank), frozen test-split ablation. Reported honestly — including the negative findings.
+</div>
+
+<h2>Try the agent — type a task, watch it pick and call a tool</h2>
+<p>The live gateway runs BM25 over 203 tools, Gemini picks the best one, and the gateway dispatches the call. The trace shows every step. The gateway is hosted on Render — the free tier cold-starts (~30s) on the first request after inactivity.</p>
+
+<div class="playground">
+  <input id="agent-input" type="text"
+         placeholder="e.g. Create a GitHub issue about the login bug"
+         value="Create a GitHub issue about the login bug">
+  <button id="agent-btn">Run the agent</button>
+  <div id="agent-status" class="note"></div>
+  <div id="agent-trace"></div>
 </div>
 
 <h2>Test-split ablation (n=60, frozen thresholds)</h2>
@@ -99,16 +121,86 @@ uv run python scripts/demo.py                 # the 11-call gateway demo</code><
 
 <h2>Links</h2>
 <div class="links">
-  <a href="https://github.com/&lt;username&gt;/waypoint">Source code on GitHub</a>
-  <a class="secondary" href="https://github.com/&lt;username&gt;/waypoint/blob/main/README.md">README</a>
-  <a class="secondary" href="https://github.com/&lt;username&gt;/waypoint/blob/main/docs/BENCHMARK.md">Benchmark spec (v1.6)</a>
-  <a class="secondary" href="https://github.com/&lt;username&gt;/waypoint/blob/main/results/report.md">Full ablation report</a>
+  <a href="https://github.com/ritam-16/WayPoint">Source code on GitHub</a>
+  <a class="secondary" href="https://github.com/ritam-16/WayPoint/blob/main/README.md">README</a>
+  <a class="secondary" href="https://github.com/ritam-16/WayPoint/blob/main/docs/BENCHMARK.md">Benchmark spec (v1.6)</a>
+  <a class="secondary" href="https://github.com/ritam-16/WayPoint/blob/main/results/report.md">Full ablation report</a>
 </div>
 
 <footer>
   <p>Waypoint — MCP tool retrieval gateway + reproducible benchmark. 110 tests, 4 retrievers, 2 MCP transports, 200 tools, 300 queries.</p>
   <p>The honest conclusion: on this benchmark, the retrieval-method differences are within small-sample noise, and the simpler BM25 is the best value. Complex methods' latency isn't justified by a measurable accuracy gain. Reported as measured — including the negative findings.</p>
 </footer>
+
+<script>
+// --- Live agent playground ---
+// Set GATEWAY_URL to your Render deployment URL after deploying the gateway.
+const GATEWAY_URL = "https://waypoint-api.onrender.com";
+
+const input = document.getElementById("agent-input");
+const btn = document.getElementById("agent-btn");
+const statusEl = document.getElementById("agent-status");
+const traceEl = document.getElementById("agent-trace");
+
+async function runAgent() {
+  const task = input.value.trim();
+  if (!task) return;
+
+  btn.disabled = true;
+  statusEl.textContent = "Running the agent (retrieve → Gemini picks → call)…";
+  traceEl.innerHTML = "";
+
+  try {
+    const resp = await fetch(`${GATEWAY_URL}/agent_run`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({task, top_k: 5}),
+    });
+
+    if (!resp.ok) {
+      statusEl.textContent = `Gateway error: HTTP ${resp.status} — the gateway may be waking up (Render free tier cold-starts ~30s); retry in a moment.`;
+      return;
+    }
+
+    const data = await resp.json();
+    statusEl.textContent = `Task: "${task}"`;
+
+    if (data.trace && data.trace.length) {
+      traceEl.innerHTML = data.trace.map((step) => `
+        <div class="result-row"><span class="tool-id">${escapeHtml(step)}</span></div>
+      `).join("");
+    }
+
+    if (data.call_result) {
+      const cr = data.call_result;
+      traceEl.innerHTML += `
+        <div class="result-row" style="background:#eff6ff; font-weight:600;">
+          <span class="tool-id">RESULT: success=${cr.success} content=${escapeHtml(JSON.stringify(cr.content))}</span>
+        </div>`;
+    } else if (data.selection_reason) {
+      traceEl.innerHTML += `
+        <div class="result-row" style="background:#fef3c7;">
+          <span class="tool-id">${escapeHtml(data.selection_reason)}</span>
+        </div>`;
+    }
+  } catch (e) {
+    statusEl.textContent = `Network error: ${e.message} — the gateway may be waking up (Render free tier cold-starts ~30s); retry in a moment.`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+btn.addEventListener("click", runAgent);
+input.addEventListener("keydown", (e) => { if (e.key === "Enter") runAgent(); });
+</script>
 
 </body>
 </html>
