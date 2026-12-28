@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waypoint — MCP Tool Retrieval Gateway + Reproducible Benchmark</title>
+<style>
+  :root { --fg: #1a1a1a; --muted: #666; --accent: #2563eb; --bg: #fafafa; --card: #fff; --border: #e5e5e5; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; line-height: 1.6; }
+  h1 { font-size: 2.2rem; margin: 0 0 0.3rem; }
+  .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+  .pitch { font-size: 1.15rem; padding: 1.25rem; background: var(--card); border-left: 4px solid var(--accent); border-radius: 4px; margin-bottom: 2rem; }
+  h2 { font-size: 1.4rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; background: var(--card); font-size: 0.95rem; }
+  th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #f0f0f0; font-weight: 600; }
+  tr.highlight td { background: #eff6ff; font-weight: 600; }
+  .chart { margin: 1.5rem 0; text-align: center; }
+  .chart img { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; }
+  .chart figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 1.25rem; border-radius: 6px; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; }
+  code { font-family: "SF Mono", Consolas, Monaco, monospace; }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+  .links a { padding: 0.6rem 1rem; background: var(--accent); color: white; text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
+  .links a.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<h1>Waypoint</h1>
+<div class="subtitle">An MCP tool-discovery gateway + reproducible benchmark for tool retrieval</div>
+
+<div class="pitch">
+  <strong>The problem:</strong> an AI agent with 200+ MCP tools has to process every tool schema (context overload) and often picks the wrong one.<br><br>
+  <strong>What Waypoint does:</strong> the agent calls two meta-tools — <code>find_tools(task)</code> and <code>call_tool(id, args)</code> — and Waypoint returns the top-k relevant tool schemas and dispatches the call to the right backend MCP server. The agent never sees all 203 schemas.<br><br>
+  <strong>The benchmark:</strong> 200 tools, 300 labeled queries, 4 retrieval methods (BM25, dense, hybrid, hybrid+rerank), frozen test-split ablation. Reported honestly — including the negative findings.
+</div>
+
+<h2>Test-split ablation (n=60, frozen thresholds)</h2>
+<table>
+  <tr><th>Method</th><th>Hit@1</th><th>Hit@5</th><th>MRR</th><th>No-match recall</th><th>Latency mean (ms)</th></tr>
+  <tr class="highlight"><td>bm25</td><td>0.981</td><td>1.000</td><td>0.991</td><td>1.000</td><td>0.44</td></tr>
+  <tr><td>dense</td><td>0.963</td><td>1.000</td><td>0.981</td><td>1.000</td><td>41.18</td></tr>
+  <tr><td>hybrid (RRF)</td><td>0.963</td><td>1.000</td><td>0.981</td><td>1.000</td><td>28.79</td></tr>
+  <tr><td>hybrid_rerank</td><td>0.944</td><td>1.000</td><td>0.972</td><td>1.000</td><td>248.77</td></tr>
+</table>
+<p><strong>Finding:</strong> no method dominates across splits (val favors rerank, dev favors dense, test favors BM25). All methods saturate Hit@5 = 1.0. On the held-out test split, the simpler BM25 is the best value — top Hit@1 at 0.44 ms, ~500× faster than rerank. The complex methods' latency isn't justified by a measurable accuracy gain on this benchmark.</p>
+
+<h2>Charts</h2>
+
+<figure class="chart">
+  <img src="charts/hit_at_1_bar.png" alt="Hit@1 by method, test split">
+  <figcaption>Hit@1 by method — test split</figcaption>
+</figure>
+
+<figure class="chart">
+  <img src="charts/latency_vs_accuracy.png" alt="Latency vs accuracy scatter">
+  <figcaption>Latency vs accuracy — log-scale latency, test split</figcaption>
+</figure>
+
+<figure class="chart">
+  <img src="charts/per_class_hit_at_1.png" alt="Per-class Hit@1">
+  <figcaption>Per-class Hit@1 — easy / hard-negative / ambiguous / cross-server</figcaption>
+</figure>
+
+<figure class="chart">
+  <img src="charts/three_split_comparison.png" alt="Three-split comparison">
+  <figcaption>Hit@1 across val / dev / test — the split variance</figcaption>
+</figure>
+
+<h2>The gateway — 11 calls, one command</h2>
+<p>Run <code>uv run python scripts/demo.py</code> to see the gateway end-to-end: three backends (calc via stdio, echo via SSE, corpus via stdio with 200 tools), discovery, dispatch, error handling, and the honest findings.</p>
+<pre>WAYPOINT — END-TO-END DEMO
+1. GET /health → status=ok  servers=[calc, echo, corpus]  (3 backends, 2 transports)
+2. find_tools('Create a new issue in a GitHub repository') → corpus.github_create_issue
+   (rank 1 from 203 candidates)
+3. find_tools('Create a new issue, not just search...') → corpus.github_create_issue_comment
+   (FINDING: BM25 confused create_issue with create_issue_comment; hard-negative class)
+4. find_tools('Send a message to the team') → corpus.discord_send_message
+   (ambiguous — any chat tool is valid)
+5. find_tools('What is the weather in Paris tomorrow?') → (empty — abstained)
+   (no lexical overlap → the gateway returns no tool)
+6. find_tools('Order a pepperoni pizza for the office') → corpus.shopify_create_order
+   (FINDING: 'order' overlaps; a no-match query with a token can slip through)
+7. call_tool('calc.add', {a:2, b:3}) → ✓ success  content='5'  (stdio)
+8. call_tool('echo.echo', {text:'hello'}) → ✓ success  content='sse:hello'  (SSE)
+9. call_tool('corpus.github_create_issue', {repo, title}) → ✓ success  (corpus stdio)
+10. call_tool('calc.add', {a:'not a number', b:3}) → ✗ failure  (invalid args)
+11. call_tool('nosuch.tool', {}) → ✗ failure  (unknown server)</pre>
+
+<h2>Reproduce</h2>
+<pre><code>uv sync --extra retrieval --extra eval --extra dev
+uv run pytest -v                              # 110 tests
+uv run python scripts/run_final_eval.py       # regenerate test-split ablation
+uv run python scripts/generate_report.py      # regenerate results/report.md + report.html + charts
+uv run python scripts/demo.py                 # the 11-call gateway demo</code></pre>
+
+<h2>Links</h2>
+<div class="links">
+  <a href="https://github.com/&lt;username&gt;/waypoint">Source code on GitHub</a>
+  <a class="secondary" href="https://github.com/&lt;username&gt;/waypoint/blob/main/README.md">README</a>
+  <a class="secondary" href="https://github.com/&lt;username&gt;/waypoint/blob/main/docs/BENCHMARK.md">Benchmark spec (v1.6)</a>
+  <a class="secondary" href="https://github.com/&lt;username&gt;/waypoint/blob/main/results/report.md">Full ablation report</a>
+</div>
+
+<footer>
+  <p>Waypoint — MCP tool retrieval gateway + reproducible benchmark. 110 tests, 4 retrievers, 2 MCP transports, 200 tools, 300 queries.</p>
+  <p>The honest conclusion: on this benchmark, the retrieval-method differences are within small-sample noise, and the simpler BM25 is the best value. Complex methods' latency isn't justified by a measurable accuracy gain. Reported as measured — including the negative findings.</p>
+</footer>
+
+</body>
+</html>
