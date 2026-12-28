@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+mcp
+httpx
+python-dotenv
+jsonschema
+rank-bm25
+numpy
+pydantic
+pydantic-settings
